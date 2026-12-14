@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield | Phishing Simulator</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.simulator {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    color: #00f5c8;
+    font-size: 35px;
+}
+
+.email-card {
+    background: #14243b;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #00f5c8;
+}
+
+.email-header {
+    border-bottom: 1px solid #34506e;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.email-header p {
+    margin: 12px 0;
+    color: #cbd5e1;
+}
+
+.email-body {
+    line-height: 1.8;
+    color: #d5e4f5;
+}
+
+.suspicious-link {
+    display: inline-block;
+    color: #ff7777;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.action-buttons button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #00e6bd;
+}
+
+#feedback {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    display: none;
+    line-height: 1.7;
+}
+
+.info-card {
+    margin-top: 30px;
+    padding: 25px;
+    background: #14243b;
+    border-radius: 12px;
+}
+
+.info-card h2 {
+    color: #00f5c8;
+}
+
+@media(max-width:600px) {
+    .simulator {
+        padding: 15px;
+    }
+
+    .email-card {
+        padding: 20px;
+    }
+
+    .heading h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡 CyberShield</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="awareness.html">Learn</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="phishing.html">Simulator</a>
+    </nav>
+</header>
+
+<main class="simulator">
+
+<div class="heading">
+    <h1>📧 Phishing Email Simulator</h1>
+    <p>Can you identify a suspicious email?</p>
+</div>
+
+<div class="email-card">
+
+    <div class="email-header">
+        <h2>📩 Email Message</h2>
+
+        <p><strong>From:</strong> security-alert@fakebank-example.com</p>
+
+        <p><strong>To:</strong> user@example.com</p>
+
+        <p><strong>Subject:</strong> ⚠️ Urgent! Your Account Will Be Blocked</p>
+    </div>
+
+    <div class="email-body">
+
+        <p>Dear Customer,</p>
+
+        <p>
+        We detected unusual activity in your bank account.
+        Your account will be suspended within 24 hours.
+        </p>
+
+        <p>
+        To avoid account suspension, verify your account
+        immediately using the link below.
+        </p>
+
+        <p>
+        <a href="#" class="suspicious-link"
+        onclick="showLinkWarning(event)">
+        Verify Your Account Now
+        </a>
+        </p>
+
+        <p>
+        Failure to verify may result in permanent account restriction.
+        </p>
+
+        <p>Regards,<br>Bank Security Team</p>
+
+    </div>
+
+</div>
+
+<div class="action-buttons">
+
+    <button onclick="identifyPhishing()">
+        🚨 Identify Phishing
+    </button>
+
+    <button onclick="showSafeInfo()">
+        ✅ Show Safe Email Signs
+    </button>
+
+</div>
+
+<div id="feedback"></div>
+
+<div class="info-card">
+    <h2>🔍 Your Mission</h2>
+
+    <p>Analyze this email and identify the warning signs:</p>
+
+    <ul>
+        <li>Suspicious sender address.</li>
+        <li>Urgent account suspension threat.</li>
+        <li>Unexpected account verification request.</li>
+        <li>Unverified link.</li>
+    </ul>
+</div>
+
+</main>
+
+<footer>
+    <p>CodeAlpha Cyber Security Internship | Task 2</p>
+    <p>Stay Alert. Stay Protected.</p>
+</footer>
+
+<script>
+
+function identifyPhishing() {
+
+    const feedback = document.getElementById("feedback");
+
+    feedback.style.display = "block";
+
+    feedback.style.background = "#173d32";
+
+    feedback.style.color = "#7dffbd";
+
+    feedback.innerHTML = `
+    <h3>🚨 Phishing Email Detected!</h3>
+
+    <p><strong>1. Suspicious Sender:</strong>
+    The sender address is not verified.</p>
+
+    <p><strong>2. Urgency:</strong>
+    Threatening account suspension creates panic.</p>
+
+    <p><strong>3. Unexpected Request:</strong>
+    It asks you to verify your account.</p>
+
+    <p><strong>4. Suspicious Link:</strong>
+    Never open unverified links.</p>
+
+    <br>
+    <strong>Security Tip:</strong>
+    Always verify messages through the official bank website or app.
+    `;
+
+}
+
+function showLinkWarning(event) {
+
+    event.preventDefault();
+
+    alert(
+    "⚠️ Security Warning!\n\n" +
+    "This is a simulated phishing link.\n" +
+    "Never click unknown links or enter personal information."
+    );
+
+}
+
+function showSafeInfo() {
+
+    const feedback = document.getElementById("feedback");
+
+    feedback.style.display = "block";
+
+    feedback.style.background = "#173d32";
+
+    feedback.style.color = "#7dffbd";
+
+    feedback.innerHTML = `
+    <h3>✅ How to Recognize a Safe Email</h3>
+
+    <p>✔ Verify the sender using official contact details.</p>
+
+    <p>✔ Check whether you expected the message.</p>
+
+    <p>✔ Avoid unexpected attachments and links.</p>
+
+    <p>✔ Access your account using its official app or website.</p>
+
+    <p>✔ Never share passwords or OTPs.</p>
+    `;
+
+}
+
+</script>
+
+</body>
+</html>

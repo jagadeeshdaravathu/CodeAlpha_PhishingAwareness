@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CyberShield | Cybersecurity Quiz</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.quiz-container {
+    max-width: 800px;
+    margin: 55px auto;
+    padding: 35px;
+    background: rgba(17, 29, 53, 0.9);
+    border: 1px solid rgba(0,245,200,0.2);
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: fadeUp 0.7s ease;
+}
+
+.quiz-title {
+    text-align: center;
+    color: #00f5c8;
+    font-size: 34px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #a9b9d0;
+    margin-bottom: 30px;
+}
+
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #00f5c8;
+    font-weight: bold;
+    margin: 25px 0 12px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background: #263751;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #00f5c8;
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+.timer-section {
+    margin: 25px 0;
+}
+
+.timer-track {
+    width: 100%;
+    height: 7px;
+    background: #263751;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+#timerBar {
+    height: 100%;
+    width: 100%;
+    background: #00f5c8;
+    transition: width 1s linear;
+}
+
+#timer {
+    color: #00f5c8;
+    font-weight: bold;
+}
+
+#question {
+    font-size: 23px;
+    line-height: 1.5;
+    margin: 30px 0;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    margin: 13px 0;
+    background: #172b47;
+    color: white;
+    border: 1px solid #34506e;
+    border-radius: 10px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.option:hover:not(:disabled) {
+    background: #087b78;
+    border-color: #00f5c8;
+    transform: translateX(5px);
+}
+
+.option:disabled {
+    cursor: not-allowed;
+}
+
+#feedback {
+    min-height: 30px;
+    margin: 22px 0;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.quiz-btn {
+    padding: 13px 25px;
+    background: #00e6bd;
+    color: #06131b;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.quiz-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0,245,200,0.4);
+}
+
+#nextBtn, #restartBtn {
+    display: none;
+}
+
+#result {
+    display: none;
+    text-align: center;
+    padding: 25px 0;
+}
+
+#score {
+    font-size: 55px;
+    color: #00f5c8;
+    margin: 20px 0;
+}
+
+.result-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+footer {
+    margin-top: 50px;
+}
+
+@media(max-width:600px) {
+    .quiz-container {
+        margin: 25px 15px;
+        padding: 22px;
+    }
+
+    .quiz-title {
+        font-size: 27px;
+    }
+
+    #question {
+        font-size: 19px;
+    }
+
+    .quiz-info {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡 CyberShield</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="awareness.html">Learn</a>
+        <a href="quiz.html">Take Quiz</a>
+        <a href="phishing.html">Simulator</a>
+    </nav>
+</header>
+
+<div class="quiz-container">
+
+    <h1 class="quiz-title">🎯 Cybersecurity Quiz</h1>
+
+    <p class="subtitle">
+        Test your knowledge and become cyber smart!
+    </p>
+
+    <div id="quiz">
+
+        <div class="quiz-info">
+            <span id="progress">Question 1 / 10</span>
+            <span id="timer">⏱ 20 seconds</span>
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+        <div class="timer-section">
+            <div class="timer-track">
+                <div id="timerBar"></div>
+            </div>
+        </div>
+
+        <h2 id="question"></h2>
+
+        <div id="options"></div>
+
+        <p id="feedback"></p>
+
+        <button class="quiz-btn" id="nextBtn" onclick="nextQuestion()">
+            Next Question →
+        </button>
+
+    </div>
+
+    <div id="result">
+
+        <div class="result-icon">🏆</div>
+
+        <h2>Quiz Completed!</h2>
+
+        <p>Your Final Score</p>
+
+        <h1 id="score"></h1>
+
+        <p id="message"></p>
+
+        <br>
+
+        <button class="quiz-btn" id="restartBtn" onclick="restartQuiz()">
+            🔄 Restart Quiz
+        </button>
+
+        <br><br>
+
+        <button class="quiz-btn" onclick="location.href='index.html'">
+            Back to Home
+        </button>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>CodeAlpha Cyber Security Internship | Task 2</p>
+    <p>Stay Alert. Stay Protected.</p>
+</footer>
+
+<script>
+
+const questions = [
+
+{
+q:"What is phishing?",
+options:[
+"Sending fake messages to steal information",
+"Improving internet speed",
+"Creating strong passwords",
+"Installing antivirus software"
+],
+answer:0
+},
+
+{
+q:"Which of these is a suspicious email sign?",
+options:[
+"Known sender",
+"Unexpected attachment",
+"Official company address",
+"Expected notification"
+],
+answer:1
+},
+
+{
+q:"What should you do with a suspicious link?",
+options:[
+"Click immediately",
+"Share with friends",
+"Verify before opening",
+"Enter your password"
+],
+answer:2
+},
+
+{
+q:"What does HTTPS indicate?",
+options:[
+"Website is always genuine",
+"Connection is encrypted",
+"Website is free",
+"Website has no viruses"
+],
+answer:1
+},
+
+{
+q:"Which password is strongest?",
+options:[
+"123456",
+"password",
+"jagadeesh123",
+"R@in#82Tree!9Cloud"
+],
+answer:3
+},
+
+{
+q:"What is OTP?",
+options:[
+"One Time Password",
+"Online Transfer Protocol",
+"Open Text Program",
+"One Type Process"
+],
+answer:0
+},
+
+{
+q:"What should you do if you receive an unknown attachment?",
+options:[
+"Download immediately",
+"Forward it",
+"Verify the sender first",
+"Disable antivirus"
+],
+answer:2
+},
+
+{
+q:"What is Two-Factor Authentication?",
+options:[
+"Using two usernames",
+"An additional account security verification",
+"Sharing passwords",
+"Using two browsers"
+],
+answer:1
+},
+
+{
+q:"What is the purpose of antivirus software?",
+options:[
+"Increase screen brightness",
+"Protect against malicious software",
+"Improve typing speed",
+"Create websites"
+],
+answer:1
+},
+
+{
+q:"What should you do if you suspect your password was stolen?",
+options:[
+"Ignore it",
+"Share it",
+"Change it immediately and secure your account",
+"Keep using it"
+],
+answer:2
+}
+
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let timeLeft = 20;
+let timerInterval;
+
+function startTimer() {
+
+    clearInterval(timerInterval);
+
+    timeLeft = 20;
+
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+
+        timeLeft--;
+
+        updateTimerDisplay();
+
+        if(timeLeft <= 0) {
+
+            clearInterval(timerInterval);
+
+            if(!answered) {
+                timeUp();
+            }
+
+        }
+
+    }, 1000);
+
+}
+
+function updateTimerDisplay() {
+
+    document.getElementById("timer").textContent =
+        "⏱ " + timeLeft + " seconds";
+
+    document.getElementById("timerBar").style.width =
+        (timeLeft / 20 * 100) + "%";
+
+    if(timeLeft <= 5) {
+        document.getElementById("timer").style.color = "#ff5555";
+        document.getElementById("timerBar").style.background = "#ff5555";
+    } else {
+        document.getElementById("timer").style.color = "#00f5c8";
+        document.getElementById("timerBar").style.background = "#00f5c8";
+    }
+
+}
+
+function loadQuestion() {
+
+    answered = false;
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("nextBtn").style.display = "none";
+
+    const q = questions[current];
+
+    document.getElementById("progress").textContent =
+        "Question " + (current + 1) + " / " + questions.length;
+
+    document.getElementById("progressBar").style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+    document.getElementById("question").textContent = q.q;
+
+    const options = document.getElementById("options");
+
+    options.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        const btn = document.createElement("button");
+
+        btn.className = "option";
+
+        btn.textContent = option;
+
+        btn.onclick = () => checkAnswer(index, btn);
+
+        options.appendChild(btn);
+
+    });
+
+    startTimer();
+
+}
+
+function checkAnswer(index, btn) {
+
+    if(answered) return;
+
+    answered = true;
+
+    clearInterval(timerInterval);
+
+    const correct = questions[current].answer;
+
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((button, i) => {
+
+        button.disabled = true;
+
+        if(i === correct) {
+            button.style.background = "#126b46";
+            button.style.borderColor = "#4ade80";
+        }
+
+    });
+
+    if(index === correct) {
+
+        score++;
+
+        document.getElementById("feedback").textContent =
+            "✅ Correct Answer! Well done!";
+
+        document.getElementById("feedback").style.color = "#4ade80";
+
+    } else {
+
+        document.getElementById("feedback").textContent =
+            "❌ Incorrect! Correct answer: " +
+            questions[current].options[correct];
+
+        document.getElementById("feedback").style.color = "#ff7777";
+
+        btn.style.background = "#8b2929";
+
+    }
+
+    document.getElementById("nextBtn").style.display = "inline-block";
+
+}
+
+function timeUp() {
+
+    answered = true;
+
+    const correct = questions[current].answer;
+
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((button, i) => {
+
+        button.disabled = true;
+
+        if(i === correct) {
+            button.style.background = "#126b46";
+        }
+
+    });
+
+    document.getElementById("feedback").textContent =
+        "⏰ Time's up! Correct answer: " +
+        questions[current].options[correct];
+
+    document.getElementById("feedback").style.color = "#ff7777";
+
+    document.getElementById("nextBtn").style.display = "inline-block";
+
+}
+
+function nextQuestion() {
+
+    current++;
+
+    if(current < questions.length) {
+
+        loadQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+function showResult() {
+
+    clearInterval(timerInterval);
+
+    document.getElementById("quiz").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("score").textContent =
+        score + " / " + questions.length;
+
+    let message = "";
+
+    if(score >= 8) {
+
+        message = "Excellent! You are a Cyber Safety Expert! 🏆";
+
+    } else if(score >= 5) {
+
+        message = "Good job! Keep improving your cybersecurity knowledge.";
+
+    } else {
+
+        message = "Keep learning! Practice cybersecurity awareness.";
+
+    }
+
+    document.getElementById("message").textContent = message;
+
+    document.getElementById("restartBtn").style.display = "inline-block";
+
+}
+
+function restartQuiz() {
+
+    clearInterval(timerInterval);
+
+    current = 0;
+    score = 0;
+
+    document.getElementById("result").style.display = "none";
+
+    document.getElementById("quiz").style.display = "block";
+
+    loadQuestion();
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
